@@ -2,9 +2,9 @@ import { useEffect, useState } from 'react';
 import { Analytics } from '@vercel/analytics/react';
 import { Cursor, Footer, Nav, Preloader } from './components/Chrome';
 import Home from './pages/Home';
-import PdfKnowledge from './pages/PdfKnowledge';
+import AquaVerse from './pages/AquaVerse';
 import SlmRouter from './pages/SlmRouter';
-import PoseFit from './pages/PoseFit';
+import ExamCellGuard from './pages/ExamCellGuard';
 import { PROFILE } from './content';
 import { Link, RouterProvider, useRouter } from './lib/router';
 import { useMeta } from './lib/motion';
@@ -28,9 +28,9 @@ function Routes() {
   const { path } = useRouter();
   switch (path) {
     case '/': return <Home key="home" />;
-    case '/pdf-knowledge': return <PdfKnowledge key="pdf-knowledge" />;
+    case '/aquaverse': return <AquaVerse key="aquaverse" />;
     case '/slmrouter': return <SlmRouter key="slmrouter" />;
-    case '/posefit': return <PoseFit key="posefit" />;
+    case '/examcell-guard': return <ExamCellGuard key="examcell-guard" />;
     default: return <NotFound key="404" />;
   }
 }

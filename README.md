@@ -11,9 +11,9 @@ An editorial, motion-led portfolio with a dedicated, interactive page for each f
 | Route | What it is |
 | --- | --- |
 | `/` | Hero shader, statement, pinned horizontal flagship reel, filterable index of all work, capabilities, path, contact |
-| `/pdf-knowledge` | PDF Knowledge: hybrid-search RAG. A retrieval lab running the ported chunker, BM25, a hybrid blend and a relevance gate in the browser |
+| `/aquaverse` | AquaVerse AI: predictive analytics for aquaculture (ML engineer). A guardrail lab running a port of `number_validator.py`, plus the M2 multimodal training pipeline and evaluation results |
 | `/slmrouter` | SLMRouter: reliable tool calling for small local LLMs. A router lab running the ported parser, coercion and bounded repair loop against the 16 fault classes |
-| `/posefit` | POSE_FIT: computer-vision fitness. A squat lab driven by a 1:1 port of the rep state machine and angle maths from `squat.js` |
+| `/examcell-guard` | ExamCell Guard: real-time exam hall anomaly detection. An invigilator lab running a port of `behavior_analyzer.py` at 10 fps, plus the confidence triage from `alert_router.py` |
 
 ## Design system
 
@@ -29,10 +29,9 @@ src/content.ts            all copy, flagships, works, capabilities, path
 src/lib/router.tsx        history router + curtain transitions
 src/lib/smooth.ts         Lenis + GSAP wiring, scroll velocity
 src/lib/motion.tsx        reveal / split-text hooks, page meta
-src/lib/retrieval.ts      chunker port, BM25, dense stand-in, hybrid search (PDF Knowledge lab)
 src/lib/slmrouter.ts      parser, coercion, executor and agent loop port (SLMRouter lab)
 src/components/           Field (shader), Chrome (nav, cursor, preloader, footer), ProductShell, FlagVisual
-src/pages/                Home, PdfKnowledge (+ pdfSample), SlmRouter (+ SlmRouterParts, slmLive), PoseFit
+src/pages/                Home, AquaVerse, SlmRouter (+ SlmRouterParts, slmLive), ExamCellGuard
 ```
 
 Edit `src/content.ts` to add or change work. `FLAGSHIPS` drives the reel and the nav; projects with a `route` link to their demo page.
@@ -72,17 +71,17 @@ Deploys on Vercel. `vercel.json` rewrites every non-asset path to the SPA.
 
 I'm **Dhyanesh Mahendiran**, an AI engineer and third-year Artificial Intelligence & Data Science student at **Sri Shakthi Institute of Engineering & Technology**, Coimbatore (CGPA **8.12**).
 
-- **Generative AI**: RAG pipelines with LangChain and FastAPI, hybrid BM25 + vector retrieval, reliable tool calling for local 7B/8B models with Ollama and llama.cpp.
-- **Computer vision**: OpenCV and MediaPipe pose estimation, YOLO-based detection, vision-language models.
+- **Generative AI**: RAG pipelines with LangChain and FastAPI, self-hosted vLLM behind number-validation guardrails, reliable tool calling for local 7B/8B models with Ollama and llama.cpp.
+- **Computer vision**: YOLOv11 and YOLOv11-Pose with TensorRT, OpenCV and MediaPipe pose estimation, vision-language models.
 - Top 8% in the Amazon ML Challenge (4,000+ teams), Smart India Hackathon finalist, Tech Lead of Research & AI Innovation in the AI & DS department.
 
 ## Featured projects
 
 | Project | Description | Stack |
 |---|---|---|
-| **[PDF Knowledge](https://dynamoathuggingface-pdf-knowledge-tool.hf.space/)** | RAG over PDFs with OCR fallback, hybrid search and grounded answers | FastAPI, ChromaDB, OpenVINO |
+| **[AquaVerse AI](https://github.com/AquaverseAI/AquaVerse)** | Aquaculture risk platform. ML engineer: gated multimodal M2 health model, M1 chemistry QLoRA on Qwen3-8B, calibration, drift and evaluation | PyTorch, LightGBM, QLoRA, MLflow |
 | **[SLMRouter](https://github.com/DYNAMOatGHUB/SLM-Router)** | Zero-dependency tool calling for local 7B/8B models: 50/50 correct picks on Llama 3 8B and Mistral 7B, 0 false executions across 795 faults | Python stdlib, Ollama, llama.cpp |
-| **[POSE_FIT](https://github.com/DYNAMOatGHUB/POSE_FIT)** | Face-identified, pose-scored fitness tracker, SIH 2025 finalist | OpenCV, MediaPipe, Firebase |
+| **[ExamCell Guard](https://github.com/DYNAMOatGHUB/Realtime-Exam-Malpractice-Detection)** | Self-hosted exam hall anomaly detection from live CCTV, with confidence-tiered review queues and email alerts | YOLOv11, TensorRT, Celery, Django |
 
 ## Contact
 

@@ -28,7 +28,7 @@ function Hero() {
       </h1>
       <div className="hero-foot">
         <p className="lede" data-hero-fade>
-          I build AI systems that run locally and show their work. Right now that means a PDF assistant that cites its page, a router that lets a small local model call tools without looping, and a pose tracker that only counts the reps you earned.
+          I build AI systems that run locally and show their work. Right now that means aquaculture risk models whose LLM advice cannot invent a number, a router that lets a small local model call tools without looping, and an exam hall monitor that only alerts when the evidence holds up.
         </p>
         <div data-hero-fade style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
           <Link to="/#flagships" className="pill solid"><span className="dot" /> See the flagships</Link>
@@ -116,7 +116,7 @@ function Flagships() {
           <div>
             <h2 id="flag-title" className="display h-lg">The ones I&rsquo;d <span className="italic">demo first.</span></h2>
             <p className="body" style={{ marginTop: '1.5rem' }}>
-              Each has its own page with something you can poke at: the retrieval lab, the fault injector, the squat counter. Keep scrolling to pan; click one to open it.
+              Each has its own page with something you can poke at: the number guardrail, the fault injector, the invigilator lab. Keep scrolling to pan; click one to open it.
             </p>
           </div>
           <span className="mono muted">Scroll &rarr;</span>
@@ -180,7 +180,7 @@ function WorksIndex() {
     <section id="work" className="section wrap" aria-labelledby="work-title">
       <div className="sec-head mono">
         <span>(03) Index</span>
-        <span className="muted">{WORKS.length} projects, from GitHub and Hugging Face</span>
+        <span className="muted">{WORKS.length} projects, from GitHub</span>
       </div>
       <Split text="Selected work." className="display h-lg" id="work-title" />
       <div className="filters" role="group" aria-label="Filter projects" style={{ marginTop: '2.5rem' }}>
@@ -220,7 +220,7 @@ function Capabilities() {
       <div className="split2" style={{ marginBottom: 'clamp(3rem, 7vw, 6rem)' }}>
         <Split text="Models in the middle, plumbing on both sides." className="display h-md" id="cap-title" />
         <p className="body" data-reveal style={{ alignSelf: 'end' }}>
-          I care about what happens around the model: how the PDF gets parsed, which functions the model is allowed to call, what gets logged, and what the system says when it does not know. Then I build the dashboard that people actually use.
+          I care about what happens around the model: which numbers the model is allowed to say, which functions it is allowed to call, what gets logged, and who gets alerted when it is sure. Then I build the dashboard that people actually use.
         </p>
       </div>
       <div className="caps">
@@ -249,7 +249,7 @@ export default function Home() {
   useReveals(ref);
   useMeta(
     `${PROFILE.name} | ${PROFILE.role}`,
-    `${PROFILE.name}, AI engineer in Coimbatore. Builder of PDF Knowledge (hybrid-search RAG), SLMRouter (reliable tool calling for small local LLMs) and POSE_FIT (computer-vision fitness tracking).`,
+    `${PROFILE.name}, AI engineer in Coimbatore. Builder of AquaVerse AI (predictive analytics for aquaculture), SLMRouter (reliable tool calling for small local LLMs) and ExamCell Guard (real-time exam hall anomaly detection).`,
   );
   return (
     <main ref={ref} id="main" className="page">

@@ -33,54 +33,61 @@ export default function FlagVisual({ slug, accent }: { slug: Flagship['slug']; a
       </svg>
     );
   }
-  if (slug === 'pdf-knowledge') {
-    const lines = [
-      [180, 0], [210, 0], [150, 1], [205, 1], [190, 1], [120, 0], [200, 0], [176, 2], [210, 2], [96, 0], [188, 0], [204, 0],
-    ] as const;
+  if (slug === 'aquaverse') {
+    // A pond's oxygen trace dipping under the alert line, and an advisory with each number checked.
+    const pts = [72, 70, 69, 71, 74, 78, 83, 90, 98, 108, 120, 134, 150, 168];
+    const path = pts.map((y, i) => `${i ? 'L' : 'M'} ${40 + i * 24} ${y + 40}`).join(' ');
     return (
       <svg viewBox="0 0 400 400" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <rect width="400" height="400" fill="#0E0E10" />
-        <rect x="70" y="40" width="260" height="330" rx="4" fill="#EFEDE6" />
-        <text x="92" y="72" fontFamily={MONO} fontSize="9" fill="#0E0E10" fillOpacity="0.5">p. 14 / handbook.pdf</text>
-        {lines.map(([w, hl], i) => (
-          <g key={i}>
-            {hl === 1 && <rect x="88" y={88 + i * 22} width={w + 8} height="15" fill={accent} />}
-            {hl === 2 && <rect x="88" y={88 + i * 22} width={w + 8} height="15" fill={accent} fillOpacity="0.45" />}
-            <rect x="92" y={94 + i * 22} width={w} height="4" rx="2" fill="#0E0E10" fillOpacity="0.35" />
-          </g>
+        <rect width="400" height="400" fill="#06161A" />
+        {Array.from({ length: 7 }, (_, i) => (
+          <path key={i} d={`M 0 ${250 + i * 22} Q 100 ${240 + i * 22} 200 ${250 + i * 22} T 400 ${250 + i * 22}`} fill="none" stroke={accent} strokeOpacity={0.05 + i * 0.02} />
         ))}
-        <g transform="translate(206 300)">
-          <rect width="168" height="62" rx="12" fill="#0E0E10" stroke={accent} />
-          <text x="14" y="24" fontFamily={MONO} fontSize="9" fill="#EFEDE6">bm25 0.71 / dense 0.83</text>
-          <text x="14" y="44" fontFamily={MONO} fontSize="9" fill={accent}>hybrid 0.79  cite p.14</text>
+        <text x="40" y="70" fontFamily={MONO} fontSize="10" fill="#E4F2F1" fillOpacity="0.55">DO mg/L · overnight</text>
+        <line x1="40" y1="168" x2="360" y2="168" stroke="#FF6B5A" strokeDasharray="4 5" strokeOpacity="0.8" />
+        <text x="300" y="160" fontFamily={MONO} fontSize="9" fill="#FF6B5A">alert 4.0</text>
+        <path d={path} fill="none" stroke={accent} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx={40 + 13 * 24} cy={208} r="6" fill={accent} stroke="#06161A" strokeWidth="2" />
+        <g transform="translate(40 252)">
+          <rect width="320" height="104" rx="12" fill="#E4F2F1" />
+          <text x="16" y="28" fontFamily={MONO} fontSize="9" fill="#06161A" fillOpacity="0.55">number_validator.py</text>
+          <text x="16" y="52" fontFamily={MONO} fontSize="10.5" fill="#06161A">risk <tspan fontWeight="600">0.81</tspan>, DO <tspan fontWeight="600">2.74</tspan> → <tspan fontWeight="600">2.6</tspan> mg/L</text>
+          <text x="16" y="74" fontFamily={MONO} fontSize="10.5" fill="#06161A" fillOpacity="0.5" textDecoration="line-through">run 2 aerators for 45 min</text>
+          <text x="16" y="94" fontFamily={MONO} fontSize="10" fill="#C2412F">NumberMismatchError: ['2', '45']</text>
         </g>
       </svg>
     );
   }
-  // posefit: a squat at the bottom of the rep, with the knee angle drawn in.
-  const J = { sh: [176, 168], hip: [242, 258], knee: [182, 262], ankle: [200, 330], head: [160, 136] };
-  const line = (a: number[], b: number[]) => <line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke="#ECF3EC" strokeWidth="7" strokeLinecap="round" />;
-  return (
-    <svg viewBox="0 0 400 400" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <rect width="400" height="400" fill="#0B0F0C" />
-      {Array.from({ length: 9 }, (_, i) => (
-        <line key={i} x1="0" y1={i * 50} x2="400" y2={i * 50} stroke="#ECF3EC" strokeOpacity="0.05" />
-      ))}
-      <line x1="40" y1="334" x2="360" y2="334" stroke="#ECF3EC" strokeOpacity="0.25" />
-      {line(J.sh, J.hip)}
-      {line(J.hip, J.knee)}
-      {line(J.knee, J.ankle)}
-      {line(J.sh, [112, 196])}
-      <circle cx={J.head[0]} cy={J.head[1]} r="20" fill="none" stroke="#ECF3EC" strokeWidth="6" />
-      <path d="M 208 260 A 26 26 0 0 1 189 287" fill="none" stroke={accent} strokeWidth="3" />
-      {[J.sh, J.hip, J.knee, J.ankle].map(([x, y], i) => (
-        <circle key={i} cx={x} cy={y} r="7" fill={accent} stroke="#0B0F0C" strokeWidth="2" />
-      ))}
-      <text x="214" y="296" fontFamily={MONO} fontSize="12" fill={accent}>79°</text>
-      <text x="40" y="60" fontFamily={MONO} fontSize="11" fill="#ECF3EC" fillOpacity="0.6">REPS</text>
-      <text x="40" y="110" fontFamily="Instrument Serif, serif" fontSize="56" fill="#ECF3EC">07</text>
-      <text x="292" y="60" fontFamily={MONO} fontSize="11" fill={accent}>GOOD FORM</text>
-      <text x="292" y="80" fontFamily={MONO} fontSize="11" fill="#ECF3EC" fillOpacity="0.6">SCORE 95</text>
-    </svg>
-  );
+  if (slug === 'examcell-guard') {
+    // A CCTV frame of desks; one tracked candidate boxed in red.
+    const seats = [[70, 120], [170, 120], [270, 120], [70, 230], [170, 230], [270, 230]];
+    const ids = [3, 2, 8, 4, 7, 5];
+    return (
+      <svg viewBox="0 0 400 400" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="400" height="400" fill="#100D0E" />
+        <text x="24" y="36" fontFamily={MONO} fontSize="10" fill="#F1ECEA" fillOpacity="0.6">CAM_01 · LH-204 · REC</text>
+        <circle cx="370" cy="32" r="5" fill={accent} />
+        {seats.map(([x, y], i) => {
+          const hot = i === 4;
+          const c = hot ? accent : i === 1 ? '#F2C14E' : '#5BD08A';
+          return (
+            <g key={i}>
+              <circle cx={x + 30} cy={y - 18} r="13" fill="none" stroke="#F1ECEA" strokeOpacity="0.8" strokeWidth="3" />
+              <path d={`M ${x + 8} ${y + 26} Q ${x + 30} ${y - 2} ${x + 52} ${y + 26}`} fill="none" stroke="#F1ECEA" strokeOpacity="0.8" strokeWidth="3" />
+              {hot && <line x1={x + 52} y1={y + 20} x2={x + 66} y2={y - 26} stroke="#F1ECEA" strokeWidth="3" strokeLinecap="round" />}
+              <rect x={x - 6} y={y + 28} width="72" height="18" rx="3" fill="#F1ECEA" fillOpacity="0.12" />
+              <rect x={x - 2} y={y - 40} width="66" height="70" rx="3" fill="none" stroke={c} strokeWidth={hot ? 2 : 1} strokeOpacity={hot ? 1 : 0.6} />
+              <text x={x - 2} y={y - 45} fontFamily={MONO} fontSize="8" fill={c}>{`ID ${ids[i]}`}{hot ? ' SUSPICIOUS' : i === 1 ? ' WARNING' : ''}</text>
+            </g>
+          );
+        })}
+        <g transform="translate(24 318)">
+          <rect width="352" height="56" rx="10" fill={accent} fillOpacity="0.12" stroke={accent} />
+          <text x="14" y="23" fontFamily={MONO} fontSize="10" fill={accent}>AUTO_ALERTED · conf 0.99</text>
+          <text x="14" y="42" fontFamily={MONO} fontSize="10" fill="#F1ECEA" fillOpacity="0.75">evidence → MinIO · email → invigilator</text>
+        </g>
+      </svg>
+    );
+  }
+  return null;
 }

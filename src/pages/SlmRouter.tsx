@@ -281,7 +281,7 @@ const FEATURES = [
 export default function SlmRouter() {
   const f = flagshipBySlug('slmrouter');
   return (
-    <ProductShell f={f} links={[{ label: 'View on GitHub', href: f.repo }, { label: 'pip install slmrouter', href: f.live! }]}>
+    <ProductShell f={f} links={[{ label: 'View on GitHub', href: f.repo! }, { label: 'pip install slmrouter', href: f.live! }]}>
       <section className="section wrap">
         <SectionHead n="01" label="Router lab" right="The real parser, in your browser" />
         <div className="split2" style={{ marginBottom: 'clamp(2rem, 5vw, 4rem)', alignItems: 'end' }}>
